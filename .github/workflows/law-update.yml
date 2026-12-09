@@ -1,0 +1,74 @@
+# 개인정보 법 지도 — 국가법령정보 Open API로 개정 이력을 매일 확인하고, 바뀌면 커밋·재배포·이슈 생성
+name: 법령 개정 자동 갱신
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 매일 06:17 (한국시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: law-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 개정 이력 조회
+        id: update
+        env:
+          LAW_OC: ${{ secrets.LAW_OC }}
+        run: |
+          if [ -z "$LAW_OC" ]; then
+            echo "::warning::LAW_OC 시크릿이 없어 갱신을 건너뜁니다. Settings > Secrets and variables > Actions에 등록하세요."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python scripts/update_law_snapshot.py
+
+      - name: 피드백 에이전트 참고자료 동기화
+        run: node scripts/build_agent_refs.mjs
+
+      - name: 변경 커밋
+        id: commit
+        run: |
+          if git diff --quiet -- data/ agent/ && [ -z "$(git ls-files --others --exclude-standard data/ agent/)" ]; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ agent/
+          git commit -m "법령 개정 이력 자동 갱신 ($(TZ=Asia/Seoul date +%F))"
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 새 개정 이슈 만들기
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "새 개정 감지: 조문 해설 검토 필요 ($(TZ=Asia/Seoul date +%F))" \
+            --body-file data/law-changes.md
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.committed == 'true'
+    uses: ./.github/workflows/pages.yml

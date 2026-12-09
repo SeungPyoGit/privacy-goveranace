@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보보호 거버넌스 체크리스트 — 개인정보보호 거버넌스 맵</title>
+  <meta name="description" content="조직과 처리 상황을 고르면 개인정보 보호법·AI기본법·관련 특별법 기준으로 단계별 점검표를 만들어 줍니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">Privacy <span>Gov Map</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="lawmap.html">개인정보 법 지도</a></li>
+        <li><a href="modelmap.html">보호기술 모델 맵</a></li>
+        <li><a href="checklist.html" class="active">거버넌스 체크리스트</a></li>
+      </ul>
+      <button class="nav-burger" id="navBurger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">Governance Checklist</div>
+      <h1>개인정보보호 거버넌스 체크리스트</h1>
+      <p>조직 정보와 개인정보 처리 상황, AI 활용 방식을 고르면 관리 체계부터 AI 처리까지 7단계 점검표를 만들어 줍니다. 항목마다 근거 조문과 관련 보호기술이 연결되고, 체크한 내용은 이 브라우저에 저장됩니다.</p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <form class="ck-form" id="ckForm" onsubmit="return false">
+        <div class="ck-samples" id="samples"><span class="muted">샘플 불러오기</span></div>
+        <div class="card ck-card"><h2><span class="n">1</span>조직</h2><p>개인정보 보호법상 공공기관에는 국가기관·지자체 외에 공공기관운영법상 공공기관, 지방공사·공단, 각급 학교 등이 포함됩니다.</p><div id="sec-org"></div></div>
+        <div class="card ck-card"><h2><span class="n">2</span>개인정보와 처리 흐름</h2><p>점검하려는 서비스나 업무 하나를 기준으로 고르세요.</p><div id="sec-data"></div></div>
+        <div class="card ck-card"><h2><span class="n">3</span>AI 활용</h2><p>미세조정·자체 학습·RAG 서비스에 따라 AI 처리 단계 항목이 달라집니다.</p><div id="sec-ai"></div></div>
+        <div class="ck-actions">
+          <button type="button" class="btn" id="make">점검표 만들기</button>
+          <button type="button" class="btn ghost" id="reset">처음부터</button>
+          <span class="small" id="formMsg" role="alert" style="color:var(--danger)"></span>
+        </div>
+      </form>
+
+      <div class="report" id="report" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>이 체크리스트는 학습·연구와 자체 점검을 돕는 참고 자료이며 법률 자문이 아닙니다. '해당 시 필수' 항목은 시행령·고시의 대상 기준을 직접 확인하세요.</p>
+      <p id="footBasis"></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/modelmap-data.js"></script>
+  <script src="assets/js/checklist.js"></script>
+</body>
+</html>

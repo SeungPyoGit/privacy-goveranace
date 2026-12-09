@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보호기술 모델 맵 — 개인정보보호 거버넌스 맵</title>
+  <meta name="description" content="예/아니오 질문을 따라가면 상황에 맞는 개인정보 보호기술(가명처리, k-익명성, 차분 프라이버시, 연합학습, DP-SGD 등)을 안내합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">Privacy <span>Gov Map</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="lawmap.html">개인정보 법 지도</a></li>
+        <li><a href="modelmap.html" class="active">보호기술 모델 맵</a></li>
+        <li><a href="checklist.html">거버넌스 체크리스트</a></li>
+      </ul>
+      <button class="nav-burger" id="navBurger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">Privacy Tech Map</div>
+      <h1>보호기술 모델 맵</h1>
+      <p>지금 하려는 데이터 처리에 대해 예/아니오로 답하면, 맞는 개인정보 보호기술과 근거 조문, 주의할 점을 안내합니다. 기관 간 협력, 외부 공개, 언어모델 서비스·미세조정, 자체 AI 학습, 내부 분석까지 다섯 갈래로 나뉩니다.</p>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <div class="mm-layout">
+        <div class="card mm-q" id="qBox"></div>
+        <div class="card" id="resultBox"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:4px">
+      <h2 class="section-title">기술 전체 보기</h2>
+      <p class="section-desc">질문을 건너뛰고 기술을 바로 골라 볼 수도 있습니다.</p>
+      <div class="fam-grid" id="famGrid"></div>
+    </section>
+
+    <section class="section">
+      <details class="card tree-box" id="treeBox">
+        <summary>전체 질문 트리 펼치기</summary>
+        <div class="tree" id="tree"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>이 맵은 기술 선택의 출발점을 안내하는 학습·연구용 자료입니다. 실제 적용 시에는 데이터 특성과 처리 목적에 맞춰 가명처리 적정성 검토, 재식별 위험 평가 등 별도 검증을 거치세요.</p>
+      <p id="footBasis"></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/modelmap-data.js"></script>
+  <script src="assets/js/modelmap.js"></script>
+</body>
+</html>
